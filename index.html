@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0A0F0A"/>
+  <title>Rudra Pan Parlour - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+</head>
+<body class="login-body">
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+  <!-- Glow Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="login-page">
+
+    <!-- Brand Side -->
+    <div class="login-brand">
+      <div class="brand-content">
+        <div class="brand-logo">
+          <div class="logo-ring">
+            <i class="fas fa-store"></i>
+          </div>
+        </div>
+        <h1 class="brand-name">Rudra Pan<br/><span>Parlour</span></h1>
+        <p class="brand-sub">Complete Business Management</p>
+
+        <div class="brand-features">
+          <div class="feat-item"><i class="fas fa-chart-line"></i><span>Real-time Analytics</span></div>
+          <div class="feat-item"><i class="fas fa-shield-alt"></i><span>Secure & Private</span></div>
+          <div class="feat-item"><i class="fas fa-bolt"></i><span>Instant Updates</span></div>
+          <div class="feat-item"><i class="fas fa-mobile-alt"></i><span>Works on All Devices</span></div>
+        </div>
+
+        <div class="brand-clock">
+          <div class="clock-time" id="loginTime">--:--:-- --</div>
+          <div class="clock-date" id="loginDate">Loading...</div>
+          <div class="clock-badge">IST</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-side">
+      <div class="login-card">
+
+        <div class="card-header">
+          <div class="card-logo-sm">
+            <i class="fas fa-store"></i>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to your account</p>
+        </div>
+
+        <!-- Error -->
+        <div id="loginError" class="login-error hidden">
+          <i class="fas fa-exclamation-circle"></i>
+          <span class="err-msg">Invalid credentials</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+          <div class="input-box">
+            <label>Username</label>
+            <div class="inp-wrap">
+              <i class="fas fa-user inp-icon"></i>
+              <input type="text" id="username" class="login-input" placeholder="Enter username" autocomplete="username"/>
+            </div>
+          </div>
+
+          <div class="input-box">
+            <label>Password</label>
+            <div class="inp-wrap">
+              <i class="fas fa-lock inp-icon"></i>
+              <input type="password" id="password" class="login-input" placeholder="Enter password" autocomplete="current-password"/>
+              <button type="button" id="togglePassword" class="eye-btn">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-opts">
+            <label class="check-label">
+              <input type="checkbox" id="rememberMe"/>
+              <span class="check-box"></span>
+              Remember me
+            </label>
+          </div>
+
+          <button type="submit" id="loginBtn" class="login-btn-main">
+            <span>Login</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+
+        </form>
+
+        <div class="card-footer">
+          <p>Version 2.0.0 &nbsp;·&nbsp; © 2025 Rudra Pan Parlour</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/helper.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

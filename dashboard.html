@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Rudra Pan Parlour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body class="app-body">
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sb-brand">
+        <div class="sb-logo"><i class="fas fa-store"></i></div>
+        <div class="sb-title">
+          <span class="sb-name">Rudra Pan</span>
+          <span class="sb-sub">Business Suite</span>
+        </div>
+      </div>
+      <button class="sb-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="sb-user">
+      <div class="sb-avatar"><i class="fas fa-user-circle"></i></div>
+      <div class="sb-user-info">
+        <span id="sbUserName">Admin</span>
+        <span class="sb-role"><i class="fas fa-circle online-dot"></i> Online</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="nav-group-label">Main Menu</div>
+      <a href="dashboard.html"    class="sb-link active">
+        <span class="sb-link-icon"><i class="fas fa-home"></i></span>
+        <span>Dashboard</span>
+        <span class="sb-arrow"><i class="fas fa-chevron-right"></i></span>
+      </a>
+      <a href="transactions.html" class="sb-link">
+        <span class="sb-link-icon"><i class="fas fa-exchange-alt"></i></span>
+        <span>Transactions</span>
+        <span class="sb-badge" id="txBadge">0</span>
+      </a>
+      <a href="analytics.html"    class="sb-link">
+        <span class="sb-link-icon"><i class="fas fa-chart-bar"></i></span>
+        <span>Analytics</span>
+      </a>
+      <div class="nav-group-label">Account</div>
+      <a href="settings.html"     class="sb-link">
+        <span class="sb-link-icon"><i class="fas fa-cog"></i></span>
+        <span>Settings</span>
+      </a>
+      <button class="sb-link sb-logout trigger-logout">
+        <span class="sb-link-icon"><i class="fas fa-sign-out-alt"></i></span>
+        <span>Logout</span>
+      </button>
+    </nav>
+
+    <div class="sb-bottom">
+      <div class="sb-version">v2.0.0 · Rudra Pan Parlour</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-wrap" id="mainContent">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="hdr-left">
+        <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="hdr-title">
+          <h2>Dashboard</h2>
+          <p id="headerDate" class="hdr-date"></p>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="hdr-clock">
+          <i class="fas fa-satellite-dish pulse-icon"></i>
+          <span id="headerTime">--:--:-- --</span>
+        </div>
+        <div class="hdr-notif">
+          <button class="notif-btn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+        </div>
+        <div class="hdr-profile">
+          <div class="profile-img"><i class="fas fa-user-circle"></i></div>
+          <div class="profile-text">
+            <span id="profileName">Admin</span>
+            <small>Owner</small>
+          </div>
+        </div>
+        <button class="hdr-logout trigger-logout" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- Welcome Banner -->
+      <section class="welcome-section">
+        <div class="welcome-left">
+          <h3 id="welcomeMsg">Good Morning, Admin! 👋</h3>
+          <p id="welcomeDate">Loading date...</p>
+          <div class="live-badge">
+            <span class="live-dot"></span> Live Data
+          </div>
+        </div>
+        <div class="welcome-right">
+          <div class="ist-clock">
+            <div class="ist-time" id="istTimeMain">--:--:-- --</div>
+            <div class="ist-sub">India Standard Time</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Cards -->
+      <section class="stats-section">
+        <div class="stats-grid">
+
+          <div class="stat-card card-income" id="card-income">
+            <div class="stat-glow"></div>
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-arrow-trend-up"></i></div>
+              <div class="stat-badge-type">Today</div>
+            </div>
+            <div class="stat-value" id="todayIncome">₹0.00</div>
+            <div class="stat-label">Today's Income</div>
+            <div class="stat-sub" id="incomeCount">0 transactions</div>
+            <div class="stat-bar"><div class="stat-bar-fill inc-bar" id="incomeBar"></div></div>
+            <span class="stat-pct" id="incomeBarPct">0%</span>
+          </div>
+
+          <div class="stat-card card-expense" id="card-expense">
+            <div class="stat-glow"></div>
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-arrow-trend-down"></i></div>
+              <div class="stat-badge-type">Today</div>
+            </div>
+            <div class="stat-value" id="todayExpense">₹0.00</div>
+            <div class="stat-label">Today's Expense</div>
+            <div class="stat-sub" id="expenseCount">0 transactions</div>
+            <div class="stat-bar"><div class="stat-bar-fill exp-bar" id="expenseBar"></div></div>
+            <span class="stat-pct" id="expenseBarPct">0%</span>
+          </div>
+
+          <div class="stat-card card-profit" id="card-profit">
+            <div class="stat-glow"></div>
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-coins"></i></div>
+              <div class="stat-badge-type">Today</div>
+            </div>
+            <div class="stat-value" id="todayProfit">₹0.00</div>
+            <div class="stat-label">Today's Profit</div>
+            <div class="stat-sub" id="profitStatus">No data yet</div>
+          </div>
+
+          <div class="stat-card card-balance" id="card-balance">
+            <div class="stat-glow"></div>
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+              <div class="stat-badge-type">All Time</div>
+            </div>
+            <div class="stat-value" id="cashBalance">₹0.00</div>
+            <div class="stat-label">Net Balance</div>
+            <div class="stat-sub" id="totalTxCount">0 total records</div>
+          </div>
+
+          <div class="stat-card card-month" id="card-month">
+            <div class="stat-glow"></div>
+            <div class="stat-top">
+              <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+              <div class="stat-badge-type">Monthly</div>
+            </div>
+            <div class="stat-value" id="monthIncome">₹0.00</div>
+            <div class="stat-label">Monthly Income</div>
+            <div class="stat-sub" id="monthIncCount">This month</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="quick-section">
+        <div class="quick-header">
+          <h3 class="sec-title"><i class="fas fa-bolt"></i> Quick Actions</h3>
+        </div>
+        <div class="quick-grid">
+          <a href="transactions.html?type=income" class="quick-card q-income">
+            <div class="q-icon"><i class="fas fa-plus-circle"></i></div>
+            <span>Add Income</span>
+            <i class="fas fa-arrow-right q-arr"></i>
+          </a>
+          <a href="transactions.html?type=expense" class="quick-card q-expense">
+            <div class="q-icon"><i class="fas fa-minus-circle"></i></div>
+            <span>Add Expense</span>
+            <i class="fas fa-arrow-right q-arr"></i>
+          </a>
+          <a href="analytics.html" class="quick-card q-analytics">
+            <div class="q-icon"><i class="fas fa-chart-pie"></i></div>
+            <span>Analytics</span>
+            <i class="fas fa-arrow-right q-arr"></i>
+          </a>
+          <a href="transactions.html" class="quick-card q-list">
+            <div class="q-icon"><i class="fas fa-list-ul"></i></div>
+            <span>All Records</span>
+            <i class="fas fa-arrow-right q-arr"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Today Summary + Chart -->
+      <div class="middle-grid">
+
+        <!-- Today Summary -->
+        <section class="summary-section">
+          <h3 class="sec-title"><i class="fas fa-clipboard-list"></i> Today's Summary</h3>
+          <div class="summary-card">
+            <div class="sum-row">
+              <div class="sum-icon-wrap income-wrap"><i class="fas fa-arrow-up"></i></div>
+              <div class="sum-info">
+                <p>Total Income</p>
+                <h4 id="summaryIncome" class="clr-income">₹0.00</h4>
+              </div>
+            </div>
+            <div class="sum-divider"></div>
+            <div class="sum-row">
+              <div class="sum-icon-wrap expense-wrap"><i class="fas fa-arrow-down"></i></div>
+              <div class="sum-info">
+                <p>Total Expense</p>
+                <h4 id="summaryExpense" class="clr-expense">₹0.00</h4>
+              </div>
+            </div>
+            <div class="sum-divider"></div>
+            <div class="sum-row sum-profit">
+              <div class="sum-icon-wrap profit-wrap"><i class="fas fa-coins"></i></div>
+              <div class="sum-info">
+                <p>Net Profit</p>
+                <h4 id="summaryProfit" class="clr-income">₹0.00</h4>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sparkline Chart -->
+        <section class="sparkline-section">
+          <h3 class="sec-title"><i class="fas fa-chart-area"></i> 7-Day Overview</h3>
+          <div class="chart-box">
+            <canvas id="sparklineChart" style="height:200px"></canvas>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Recent Transactions -->
+      <section class="recent-section">
+        <div class="sec-header">
+          <h3 class="sec-title"><i class="fas fa-clock-rotate-left"></i> Recent Transactions</h3>
+          <a href="transactions.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="recent-box">
+          <table class="recent-tbl" id="recentTable">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Amount</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="recentTbody"></tbody>
+          </table>
+          <div id="noRecentData" class="empty-state hidden">
+            <i class="fas fa-inbox"></i>
+            <p>No transactions yet</p>
+            <a href="transactions.html" class="empty-btn">+ Add First Transaction</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- End Page Content -->
+
+  </main>
+
+  <!-- Bottom Nav (Mobile) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <a href="dashboard.html"    class="bnav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="transactions.html" class="bnav-item"><i class="fas fa-exchange-alt"></i><span>Transactions</span></a>
+    <a href="analytics.html"    class="bnav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+    <a href="settings.html"     class="bnav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+  </nav>
+
+  <!-- Logout Modal -->
+  <div class="modal-overlay hidden" id="logoutModal">
+    <div class="modal-card">
+      <div class="modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+      <h3>Logout?</h3>
+      <p>Are you sure you want to logout?</p>
+      <div class="modal-btns">
+        <button class="mbtn-cancel" id="cancelLogout">Cancel</button>
+        <button class="mbtn-confirm" id="confirmLogout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/helper.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Update sidebar badge
+    document.addEventListener('DOMContentLoaded', () => {
+      const badge = document.getElementById('txBadge');
+      const sbName = document.getElementById('sbUserName');
+      if (badge) badge.textContent = Storage.getTransactions().length;
+      if (sbName) sbName.textContent = Helper.capitalize(Storage.getCurrentUser());
+      window.addEventListener('transactionsUpdated', e => {
+        if (badge) badge.textContent = e.detail.length;
+      });
+    });
+  </script>
+</body>
+</html>

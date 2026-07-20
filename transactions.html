@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transactions - Rudra Pan Parlour</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+  <link rel="stylesheet" href="css/transaction.css"/>
+</head>
+<body class="app-body">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sb-brand">
+        <div class="sb-logo"><i class="fas fa-store"></i></div>
+        <div class="sb-title">
+          <span class="sb-name">Rudra Pan</span>
+          <span class="sb-sub">Business Suite</span>
+        </div>
+      </div>
+      <button class="sb-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar"><i class="fas fa-user-circle"></i></div>
+      <div class="sb-user-info">
+        <span id="sbUserName">Admin</span>
+        <span class="sb-role"><i class="fas fa-circle online-dot"></i> Online</span>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-group-label">Main Menu</div>
+      <a href="dashboard.html"    class="sb-link"><span class="sb-link-icon"><i class="fas fa-home"></i></span><span>Dashboard</span></a>
+      <a href="transactions.html" class="sb-link active"><span class="sb-link-icon"><i class="fas fa-exchange-alt"></i></span><span>Transactions</span></a>
+      <a href="analytics.html"    class="sb-link"><span class="sb-link-icon"><i class="fas fa-chart-bar"></i></span><span>Analytics</span></a>
+      <div class="nav-group-label">Account</div>
+      <a href="settings.html"     class="sb-link"><span class="sb-link-icon"><i class="fas fa-cog"></i></span><span>Settings</span></a>
+      <button class="sb-link sb-logout trigger-logout"><span class="sb-link-icon"><i class="fas fa-sign-out-alt"></i></span><span>Logout</span></button>
+    </nav>
+    <div class="sb-bottom"><div class="sb-version">v2.0.0</div></div>
+  </aside>
+
+  <main class="main-wrap" id="mainContent">
+
+    <header class="app-header">
+      <div class="hdr-left">
+        <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="hdr-title">
+          <h2>Transactions</h2>
+          <p id="headerDate" class="hdr-date"></p>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="hdr-clock">
+          <i class="fas fa-satellite-dish pulse-icon"></i>
+          <span id="headerTime">--:--:-- --</span>
+        </div>
+        <button class="hdr-logout trigger-logout" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Type Switch -->
+      <div class="type-switcher">
+        <button class="type-sw-btn active" id="incomeToggle" data-type="income">
+          <i class="fas fa-arrow-up"></i> Income
+        </button>
+        <button class="type-sw-btn" id="expenseToggle" data-type="expense">
+          <i class="fas fa-arrow-down"></i> Expense
+        </button>
+      </div>
+
+      <!-- Forms Container -->
+      <div class="forms-container">
+
+        <!-- Income Form -->
+        <div class="tx-form-wrap active" id="incomeForm">
+          <div class="tx-form-card income-form-card">
+            <div class="tx-form-head">
+              <div class="form-head-icon income-hi"><i class="fas fa-plus-circle"></i></div>
+              <div>
+                <h3>Add Income</h3>
+                <p>Record your earnings</p>
+              </div>
+            </div>
+            <form id="incomeFormData" novalidate>
+              <input type="hidden" id="incomeEditId"/>
+              <div class="form-grid">
+                <div class="fg">
+                  <label><i class="fas fa-calendar-day"></i> Date</label>
+                  <input type="date" id="incomeDate" class="finput" required/>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-clock"></i> Time (IST)</label>
+                  <input type="time" id="incomeTime" class="finput" required/>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-tags"></i> Category</label>
+                  <select id="incomeCategory" class="finput" required>
+                    <option value="">Choose Category</option>
+                    <option value="Cash">💵 Cash</option>
+                    <option value="Online">📲 Online</option>
+                    <option value="Others">📦 Others</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-indian-rupee-sign"></i> Amount</label>
+                  <div class="amount-wrap">
+                    <span class="rupee-sym">₹</span>
+                    <input type="number" id="incomeAmount" class="finput finput-amt" placeholder="0.00" min="0" step="0.01" required/>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-credit-card"></i> Payment Mode</label>
+                  <select id="incomePayment" class="finput" required>
+                    <option value="">Select Mode</option>
+                    <option value="Cash">💵 Cash</option>
+                    <option value="UPI">📲 UPI</option>
+                    <option value="Card">💳 Card</option>
+                    <option value="Credit">📝 Credit (Udhar)</option>
+                  </select>
+                </div>
+                <div class="fg fg-full">
+                  <label><i class="fas fa-comment-dots"></i> Note (Optional)</label>
+                  <textarea id="incomeDesc" class="finput ftextarea" placeholder="Add a note..." rows="2"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="fbtn-clear" id="clearIncomeForm">
+                  <i class="fas fa-rotate-left"></i> Clear
+                </button>
+                <button type="submit" class="fbtn-save fbtn-income">
+                  <i class="fas fa-check-circle"></i>
+                  <span id="incomeSaveTxt">Save Income</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Expense Form -->
+        <div class="tx-form-wrap" id="expenseForm">
+          <div class="tx-form-card expense-form-card">
+            <div class="tx-form-head">
+              <div class="form-head-icon expense-hi"><i class="fas fa-minus-circle"></i></div>
+              <div>
+                <h3>Add Expense</h3>
+                <p>Record your spendings</p>
+              </div>
+            </div>
+            <form id="expenseFormData" novalidate>
+              <input type="hidden" id="expenseEditId"/>
+              <div class="form-grid">
+                <div class="fg">
+                  <label><i class="fas fa-calendar-day"></i> Date</label>
+                  <input type="date" id="expenseDate" class="finput" required/>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-clock"></i> Time (IST)</label>
+                  <input type="time" id="expenseTime" class="finput" required/>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-tags"></i> Category</label>
+                  <select id="expenseCategory" class="finput" required>
+                    <option value="">Choose Category</option>
+                    <option value="Stock (Maal)">📦 Stock (Maal)</option>
+                    <option value="Cold Drink">🥤 Cold Drink</option>
+                    <option value="Others">📋 Others</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-indian-rupee-sign"></i> Amount</label>
+                  <div class="amount-wrap">
+                    <span class="rupee-sym">₹</span>
+                    <input type="number" id="expenseAmount" class="finput finput-amt" placeholder="0.00" min="0" step="0.01" required/>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label><i class="fas fa-credit-card"></i> Payment Mode</label>
+                  <select id="expensePayment" class="finput" required>
+                    <option value="">Select Mode</option>
+                    <option value="Cash">💵 Cash</option>
+                    <option value="UPI">📲 UPI</option>
+                    <option value="Card">💳 Card</option>
+                    <option value="Credit">📝 Credit</option>
+                  </select>
+                </div>
+                <div class="fg fg-full">
+                  <label><i class="fas fa-comment-dots"></i> Note (Optional)</label>
+                  <textarea id="expenseDesc" class="finput ftextarea" placeholder="Add a note..." rows="2"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="fbtn-clear" id="clearExpenseForm">
+                  <i class="fas fa-rotate-left"></i> Clear
+                </button>
+                <button type="submit" class="fbtn-save fbtn-expense">
+                  <i class="fas fa-check-circle"></i>
+                  <span id="expenseSaveTxt">Save Expense</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="filter-bar-section">
+        <div class="filter-bar">
+          <div class="filter-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search transactions..."/>
+          </div>
+          <div class="filter-chips">
+            <select id="filterType"     class="filter-chip"><option value="">All Types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+            <input  type="date"         id="filterDate"     class="filter-chip" placeholder="Date"/>
+             <select id="filterCategory" class="filter-chip">
+              <option value="">All Categories</option>
+              <option value="Cash">Cash</option>
+              <option value="Online">Online</option>
+              <option value="Stock (Maal)">Stock (Maal)</option>
+              <option value="Cold Drink">Cold Drink</option>
+              <option value="Others">Others</option>
+             </select>
+            <select id="filterPayment"  class="filter-chip"><option value="">All Payments</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Card">Card</option><option value="Credit">Credit</option></select>
+            <select id="sortBy"         class="filter-chip"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="highest">Highest Amount</option><option value="lowest">Lowest Amount</option></select>
+            <button id="resetFilter"    class="filter-reset"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="table-section">
+        <div class="table-top">
+          <h3 class="sec-title"><i class="fas fa-table"></i> All Transactions</h3>
+          <span class="rec-badge" id="txCountBadge">0 Records</span>
+        </div>
+
+        <div class="tbl-scroll">
+          <table class="tx-tbl" id="txTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Date</th><th>Time</th><th>Type</th>
+                <th>Category</th><th>Amount</th><th>Payment</th>
+                <th>Note</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="noTxData" class="empty-state hidden">
+          <i class="fas fa-inbox"></i>
+          <p>No transactions found</p>
+        </div>
+
+        <div class="tbl-footer">
+          <div class="tbl-sum-item">
+            <span>Income:</span>
+            <strong class="clr-income" id="tblIncome">₹0.00</strong>
+          </div>
+          <div class="tbl-sum-item">
+            <span>Expense:</span>
+            <strong class="clr-expense" id="tblExpense">₹0.00</strong>
+          </div>
+          <div class="tbl-sum-item">
+            <span>Net Profit:</span>
+            <strong id="tblProfit" class="clr-income">₹0.00</strong>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html"    class="bnav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="transactions.html" class="bnav-item active"><i class="fas fa-exchange-alt"></i><span>Transactions</span></a>
+    <a href="analytics.html"    class="bnav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+    <a href="settings.html"     class="bnav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+  </nav>
+
+  <!-- Delete Modal -->
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal-card modal-danger">
+      <div class="modal-icon danger-mi"><i class="fas fa-trash-alt"></i></div>
+      <h3>Delete Transaction?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="mbtn-cancel" id="cancelDelete">Cancel</button>
+        <button class="mbtn-danger"  id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Modal -->
+  <div class="modal-overlay hidden" id="logoutModal">
+    <div class="modal-card">
+      <div class="modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+      <h3>Logout?</h3><p>Are you sure you want to logout?</p>
+      <div class="modal-btns">
+        <button class="mbtn-cancel" id="cancelLogout">Cancel</button>
+        <button class="mbtn-confirm" id="confirmLogout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/helper.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/transaction.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sbName = document.getElementById('sbUserName');
+      if (sbName) sbName.textContent = Helper.capitalize(Storage.getCurrentUser());
+    });
+  </script>
+</body>
+</html>
